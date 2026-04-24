@@ -1,0 +1,61 @@
+/* modificar pag */
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-image: url(inicio-fotos/3.jpeg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  color: #80fbff;
+  text-shadow:
+    0 0 5px #00f7ff,
+    0 0 10px #00f7ff,
+    0 0 20px #00aaff,
+    0 0 40px #0088ff;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+}
+
+/* letra */
+h1 {
+  font-size: 3em;
+  margin-bottom: 25px;
+  color: #ffffff;
+}
+
+/* botones en horizontal y espacio entre botones */
+.contenedor-botones {
+  display: flex;
+  gap: 25px; 
+}
+
+/* botones bonitos */
+.boton-enlace {
+  padding: 20px 40px;
+  font-size: 1em;
+  background:linear-gradient(45deg,#00e9ff,#4561ff,#ff60bd);
+  color: #80fbff;
+  text-shadow:
+    0 0 5px #00f7ff,
+    0 0 10px #00f7ff,
+    0 0 20px #00aaff,
+    0 0 40px #0088ff;
+
+  border-radius: 50px;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight:bold;
+  box-shadow:0 5px 15px rgba(15, 6, 61, 0.5);
+  transition:0.3s;
+  font-family:'Comic Sans MS', cursive;
+}
+
+.boton-enlace:hover {
+  transform:scale(1.15) rotate(-20deg);
+  box-shadow:0 0 25px #35c7fb;
+}

@@ -1,0 +1,239 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta para ti</title>
+
+<style>
+
+/* FONDO ANIMADO */
+body{
+  margin:0;
+  overflow:hidden;
+  font-family:Georgia, serif;
+  background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#ffdde1,#ffc3a0);
+  background-size:400% 400%;
+  animation:fondo 10s infinite;
+}
+
+@keyframes fondo{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* BOTON ABRIR CARTA */
+#abrirBtn{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  padding:20px 40px;
+  font-size:25px;
+  background:#ff4d6d;
+  color:white;
+  border:none;
+  border-radius:15px;
+  cursor:pointer;
+  box-shadow:0 0 20px red;
+  z-index:5;
+  transition:0.3s;
+}
+
+#abrirBtn:hover{
+  transform:translate(-50%,-50%) scale(1.1);
+  background:#ff1e56;
+}
+
+/* BOTON KAWAII VOLVER */
+.boton-inicio{
+  position:fixed;
+  top:15px;
+  left:15px;
+  background:linear-gradient(45deg,#ffb6c1,#ffc3e0,#ff9ad5);
+  color:white;
+  padding:12px 20px;
+  border-radius:50px;
+  font-size:16px;
+  text-decoration:none;
+  font-weight:bold;
+  box-shadow:0 5px 15px rgba(255,0,100,0.5);
+  transition:0.3s;
+  z-index:10;
+  font-family:'Comic Sans MS', cursive;
+}
+
+/* efecto kawaii */
+.boton-inicio:hover{
+  transform:scale(1.15) rotate(-5deg);
+  box-shadow:0 0 25px pink;
+}
+
+/* icono flotando */
+.boton-inicio::before{
+  content:"🏠";
+  margin-right:6px;
+}
+
+/* CONTENEDOR CON TRANSICION */
+.contenedor{
+  opacity:0;
+  pointer-events:none;
+  height:100vh;
+  display:flex;
+  transition: all 2s ease;
+  transform:scale(0.9);
+}
+
+.contenedor.mostrar{
+  opacity:1;
+  pointer-events:auto;
+  transform:scale(1);
+}
+
+/* CARTA */
+.carta{
+  width:50%;
+  padding:60px;
+  background:rgba(0,0,0,0.6);
+  color:white;
+}
+
+#texto{
+  font-size:22px;
+  border-right:2px solid white;
+  white-space:pre-line;
+}
+
+/* VIDEO */
+.video{
+  width:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+video{
+  width:90%;
+  border-radius:20px;
+}
+
+/* PETALOS DE CEREZO */
+.petalo{
+  position:absolute;
+  top:-50px;
+  font-size:24px;
+  animation:caerPetalo linear infinite;
+  pointer-events:none;
+}
+
+@keyframes caerPetalo{
+  0%{
+    transform:translateX(0) translateY(0) rotate(0deg);
+    opacity:1;
+  }
+  50%{
+    transform:translateX(-50px) translateY(50vh) rotate(180deg);
+  }
+  100%{
+    transform:translateX(100px) translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BOTON VOLVER AL INICIO -->
+<a href="index.html" class="boton-inicio">Inicio</a>
+
+<!-- MUSICA -->
+<audio id="musica" loop>
+  <source src="Carta/Mis%20latidos%201.mp3.mpeg">
+</audio>
+
+<!-- BOTON ABRIR CARTA -->
+<button id="abrirBtn" onclick="abrirCarta()">Abrir Carta ❤️</button>
+
+<!-- CONTENIDO -->
+<div class="contenedor" id="contenido">
+
+  <div class="carta">
+    <h1>Para ti 💌</h1>
+    <div id="texto"></div>
+  </div>
+
+  <div class="video">
+    <video src="video/1.mp4" autoplay loop control muted></video>
+  </div>
+
+</div>
+
+<script>
+
+/* ABRIR CARTA */
+function abrirCarta(){
+  document.getElementById("abrirBtn").style.display="none";
+  document.getElementById("contenido").classList.add("mostrar");
+  document.getElementById("musica").play();
+  escribir();
+}
+
+/* TEXTO MAQUINA DE ESCRIBIR */
+const mensaje = ` 
+"Antes de leer la carta escucha la cancion
+que tenia meses en pausa por x o y razones"
+
+No sé por dónde empezar, porque cuando pienso en nosotros, no es una sola historia… son muchas. 
+Son los errores que nos hicieron tropezar, los silencios que dolieron más que cualquier palabra, y también esas veces en las que quisimos rendirnos, pero algo dentro nos sostuvo.
+Hemos fallado, sí. por no saber cómo decir lo que sentíamos, nos hicimos daño sin querer, o tal vez sin medir cuánto podía doler, y aun así, aquí seguimos, con una historia que no ha sido perfecta, pero que ha sido real… profundamente real, aunque sinceramente sé que los errores ya están y no se puede hacer nada al respecto solo mejor y ser una mejor  persona para corregir/enmendar si realmente se ama.
+Pienso en todo lo que vivimos juntos, en esas aventuras que parecían pequeñas pero que hoy pesan como recuerdos enormes, los viajes, las risas, los momentos donde el mundo se sentía más ligero solo porque estábamos uno al lado del otro, hay recuerdos tuyos en lugares que nunca van a dejar de doler bonito y también está la distancia… esa que no solo se mide en kilómetros, sino en los días en que nos sentimos lejos aun cuando hablábamos.
+Esa distancia que a veces nos enfrió, que hizo que lo que antes era fácil se volviera complicado, que nos puso a prueba más veces de las que imaginamos.
+Hemos pasado momentos difíciles, de esos que desgastan, que hacen dudar, que hacen pensar si vale la pena seguir, momentos en los que el amor ya no se sentía como antes… donde todo parecía más gris que brillante y tengo que ser honesto contigo… ya no te amo como antes. No con la misma intensidad, no con la misma inocencia de cuando todo comenzaba, pero eso no significa que no haya amor… significa que cambió, que se cansó, que se fue apagando poco a poco entre todo lo que vivimos.
+Aun así, dentro de mí hay algo que no se ha ido algo que, aunque pequeño, sigue ahí… como una chispa que se niega a desaparecer del todo y creo, tal vez suene ingenuo, tal vez no, que ese amor puede volver a florecer.
+No igual que antes, porque ya no somos los mismos pero tal vez más fuerte, más consciente, más real un amor que no ignore los errores, sino que aprenda de ellos que no huya de los problemas, sino que los enfrente.
+Porque si algo tengo claro, es que lo bonito que vivimos no fue mentira lo sentí de verdad, que lo nuestro, con todo y sus grietas, ha tenido algo que vale la pena salvar. 
+No sé qué pase mañana, no sé si lo logremos… pero sé que aún me importas, que aún me duele pensar en un “nosotros” que se pierda por completo y si todavía hay una oportunidad, aunque sea pequeña… me gustaría intentarlo contigo.
+Porque a pesar de todo,
+todavía hay algo en mí
+que te sigue eligiendo.
+ 💕
+Te quiero mucho 🌸
+`;
+
+let i = 0;
+
+function escribir(){
+  if(i < mensaje.length){
+    document.getElementById("texto").innerHTML += mensaje.charAt(i);
+    i++;
+    setTimeout(escribir, 150);
+  }
+}
+
+/* PETALOS DE CEREZO */
+function crearPetalo(){
+  const petalo = document.createElement("div");
+  petalo.classList.add("petalo");
+
+  const flores = ["🌸","💮","🌺","🍷"];
+  petalo.innerHTML = flores[Math.floor(Math.random()*flores.length)];
+
+  petalo.style.left = Math.random()*100 + "vw";
+  petalo.style.animationDuration = (Math.random()*3 + 5) + "s";
+
+  document.body.appendChild(petalo);
+
+  setTimeout(()=>{
+    petalo.remove();
+  },8000);
+}
+
+setInterval(crearPetalo,200);
+
+</script>
+
+</body>
+</html>
